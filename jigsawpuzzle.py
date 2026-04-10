@@ -806,33 +806,21 @@ class GameScene:
         clamp_by_max = max(clamp_by_min, clamp_by_max)
 
         # ── 5. Расставляем детали ─────────────────────────────────────────
-        random.shuffle(self.pieces)   # случайный z-порядок
+        # ── 5. Расставляем детали (ПОЛНЫЙ РАНДОМ) ─────────────────────────
+        random.shuffle(self.pieces)
+
         for i, p in enumerate(self.pieces):
             p.z = i
             p.snapped = False
 
-            # Позиция ЯДРА этой детали внутри сетки (board-координаты)
-            cell_bx = grid_origin_bx + p.col * self.pw
-            cell_by = grid_origin_by + p.row * self.ph
-
-            # Позиция CANVAS = позиция ядра − extra (canvas начинается левее/выше)
-            canvas_bx = cell_bx - extra
-            canvas_by = cell_by - extra
-
-            # Добавляем случайное смещение
-            angle = random.uniform(0, 2 * math.pi)
-            radius = random.uniform(0, SPREAD_X)
-
-            offset_x = math.cos(angle) * radius
-            offset_y = math.sin(angle) * radius
-
-            canvas_bx += offset_x
-            canvas_by += offset_y
+            # полный рандом по всей зоне
+            p.x = random.uniform(clamp_bx_min, clamp_bx_max)
+            p.y = random.uniform(clamp_by_min, clamp_by_max)
 
             # Clamp: холст остаётся целиком в пределах игровой зоны
-            p.x = float(max(clamp_bx_min, min(clamp_bx_max, canvas_bx)))
-            p.y = float(max(clamp_by_min, min(clamp_by_max, canvas_by)))
-
+            p.x = random.uniform(clamp_bx_min, clamp_bx_max)
+            p.y = random.uniform(clamp_by_min, clamp_by_max)
+            
     def _bring_to_front(self, piece):
         self.z_counter += 1
         piece.z = self.z_counter
